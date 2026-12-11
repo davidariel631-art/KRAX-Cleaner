@@ -354,7 +354,7 @@ class MainActivity : Activity() {
                 val m = Shizuku::class.java.getDeclaredMethod("newProcess",
                     Array<String>::class.java, Array<String>::class.java, String::class.java)
                 m.isAccessible = true
-                val proc = m.invoke(null, arrayOf("sh", "-c", cmd), null, null) as Process
+                val proc = m.invoke(null, arrayOf("sh", "-c", cmd), null, null) as java.lang.Process
                 return proc.waitFor() == 0
             }
         } catch (e: Throwable) { /* se prueba con root */ }
